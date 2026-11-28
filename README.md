@@ -52,8 +52,9 @@ The installer chooses the PHP version automatically.
 1.30.7 (CVE patches, Nov 2026)
 
 ## FFmpeg
-* v4.2 Nvidia / Intel Quick Sync decoding and encoding
-* v7.1 Nvidia / Intel Quick Sync decoding and encoding
+* v4.2 Nvidia / Intel Quick Sync
+* v7.1 Nvidia / Intel Quick Sync
+* v9.1 Intel Quick Sync - ffmpeg nightly build
 - You can compile your own FFmpeg with stats enabled, just make sure .progress file is deleted and recreated and stats not appended on segment creation - ask an ai how to modify the FFmpeg source code.
 
 ## API
