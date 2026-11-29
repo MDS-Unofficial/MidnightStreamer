@@ -54,7 +54,7 @@ The installer chooses the PHP version automatically.
 ## FFmpeg
 * v4.2 Nvidia / Intel Quick Sync
 * v7.1 Nvidia / Intel Quick Sync
-* v9.1 Intel Quick Sync - pre-compiled nightly build
+* v9.1 Nvidia / Intel Quick Sync - pre-compiled nightly build
 - You can compile your own FFmpeg with stats enabled, just make sure only the stats of the last segment are written in the .progress file - ask an ai how to modify the FFmpeg source code.
 
 ## API
