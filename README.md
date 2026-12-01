@@ -62,7 +62,7 @@ The installer includes the Nvidia driver 580 to support older cards. Install the
 You may install the VA-API driver if you need to transcode on Intel/Ryzen
 ``` apt install -y mesa-va-drivers linux-firmware ```
 
-Check VA-API with 
+Check VA-API via 
 * vainfo
 * intel_gpu_top
 * radeontop
