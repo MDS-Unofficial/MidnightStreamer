@@ -75,7 +75,7 @@ You can find the complete panel/player API documentation in the left menu -> Mid
 1. Download and extract the zip file https://mega.nz/folder/nIhFlYhY#7nNP5mZexcOqg3di9vHNOQ 
 
 
-2. Install the panel (**Reboot** your server once before running the installer to make sure the dpkg pid file is not locked, even on fresh OS installations)
+2. Install the panel (Reboot your server once before running the installer to make sure the dpkg pid file is not locked, even on fresh OS installations)
 	 
 	```
 	chmod +x ms_install_offline.sh
