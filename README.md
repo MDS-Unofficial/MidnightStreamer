@@ -52,9 +52,9 @@ The installer chooses the PHP version automatically.
 1.30.7 (CVE patches, Nov 2026)
 
 ## FFmpeg
-* v4.2 Nvidia / VA-API
-* v7.1 Nvidia / VA-API
-* v9.1 Nvidia / VA-API - pre-compiled nightly build / no stats
+* v4.2 Nvidia / VA-API (Intel Quick Sync / VCN Radeon)
+* v7.1 Nvidia / VA-API (Intel Quick Sync / VCN Radeon)
+* v9.1 Nvidia / VA-API (Intel Quick Sync / VCN Radeon) - pre-compiled nightly build / no stats
 - You can compile your own FFmpeg with stats enabled, just make sure only the stats of the last segment are written in the .progress file - ask an ai how to modify the FFmpeg source code.
 
 ## API
