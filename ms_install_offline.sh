@@ -249,7 +249,7 @@ if [ $p = "apt-get" ]; then
 		apt-get install libpq5 -y
 		apt-get install libmcrypt4 -y
 		apt-get install libltdl7 -y
-		apt-get install libjpeg62 -y
+		apt-get install libjpeg8 -y
 		apt-get install libpng12-0 -y
 		apt-get install libpng16-16 -y
 		apt-get install libssl1.0.0 -y
@@ -366,8 +366,8 @@ if [ $p = "apt-get" ]; then
 		update-initramfs -u
 		
 		nvidia-uninstall --silent
-		sh /home/midnightstreamer/iptv_midnight_streamer/NVIDIA-Linux-x86_64-570.144.run --silent --install-libglvnd
-		rm /home/midnightstreamer/iptv_midnight_streamer/NVIDIA-Linux-x86_64-570.144.run
+		sh /home/midnightstreamer/iptv_midnight_streamer/NVIDIA-Linux-x86_64-580.196.11.run --silent --install-libglvnd
+		rm /home/midnightstreamer/iptv_midnight_streamer/NVIDIA-Linux-x86_64-580.196.11.run
 
 		if [ -f /usr/lib/x86_64-linux-gnu/libva.so.2 ]; then
     		rm /home/midnightstreamer/iptv_midnight_streamer/bin/ffmpeg
@@ -390,8 +390,8 @@ else
 		dracut -f
 
 		nvidia-uninstall --silent
-		sh /home/midnightstreamer/iptv_midnight_streamer/NVIDIA-Linux-x86_64-570.144.run --silent --install-libglvnd
-		rm /home/midnightstreamer/iptv_midnight_streamer/NVIDIA-Linux-x86_64-570.144.run
+		sh /home/midnightstreamer/iptv_midnight_streamer/NVIDIA-Linux-x86_64-580.196.11.run --silent --install-libglvnd
+		rm /home/midnightstreamer/iptv_midnight_streamer/NVIDIA-Linux-x86_64-580.196.11.run
 
 		if [ -f /usr/lib/x86_64-linux-gnu/libva.so.2 ]; then
     		rm /home/midnightstreamer/iptv_midnight_streamer/bin/ffmpeg
