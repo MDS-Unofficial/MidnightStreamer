@@ -57,7 +57,7 @@ The installer chooses the PHP version automatically.
 * v9.1 Nvidia / VA-API (Intel Quick Sync / VCN Radeon) - pre-compiled nightly build / no stats
 - You can compile your own FFmpeg with stats enabled, just make sure only the stats of the last segment are written in the .progress file - ask an ai how to modify the FFmpeg source code.
 
-The installer includes the Nvidia driver 570 to support older cards. Install the latest driver if you have newer hardware.
+The installer includes the Nvidia driver 580 to support older cards. Install the latest driver if you have newer hardware.
 
 You may install the VA-API driver if you need to transcode on Intel/Ryzen
 ``` apt install -y mesa-va-drivers linux-firmware ```
