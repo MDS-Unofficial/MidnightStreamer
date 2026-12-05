@@ -36,7 +36,6 @@ p=apt-get
 $p install tar -y
 
 useradd -m midnightstreamer
-#echo -e "iptv\niptv" | passwd midnightstreamer
 
 echo "" > /tmp/crontab.txt
 
@@ -205,10 +204,12 @@ chmod 755 /etc/init.d/midnightstreamer_panel
 update-rc.d -f midnightstreamer_panel defaults
 systemctl enable midnightstreamer_panel
 
+ADMIN_PATH=$(LC_ALL=C tr -dc 'a-z0-9' < /dev/urandom | head -c 10)
+
 sed -i 's/{HTTP_PORT}/8000/g' /home/midnightstreamer/iptv_midnight_streamer/nginx/conf/nginx.conf
 sed -i 's/{HTTPS}//g' /home/midnightstreamer/iptv_midnight_streamer/nginx/conf/nginx.conf
 sed -i 's/{HTTPS_PORT}/8001/g' /home/midnightstreamer/iptv_midnight_streamer/nginx/conf/nginx.conf
-sed -i 's/{ADMIN_NGINX}/    location \/admin\/ { try_files $uri $uri\/ \/admin\/index.php?$args; }/g' /home/midnightstreamer/iptv_midnight_streamer/nginx/conf/nginx.conf
+sed -i 's/{ADMIN_NGINX}/    rewrite ^\/admin \/404 last; location \/'${ADMIN_PATH}'\/ { try_files $uri $uri\/ \/'${ADMIN_PATH}'\/index.php?$args; }/g' /home/midnightstreamer/iptv_midnight_streamer/nginx/conf/nginx.conf
 sed -i 's/{RTMP_PORT}/8002/g' /home/midnightstreamer/iptv_midnight_streamer/nginx_rtmp/conf/nginx.conf
 sed -i 's/{HTTP_PORT}/8000/g' /home/midnightstreamer/iptv_midnight_streamer/nginx_rtmp/conf/nginx.conf
 
@@ -404,21 +405,29 @@ else
 		fi
 fi
 
+ROOT_DB_PASS=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 20)
+MIDNIGHT_DB_PASS=pglauD4F0L
+PREVIEW_PASS=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 10)
+STALKER_KEY=$(LC_ALL=C tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
+API_KEY=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 10)
+FAVICON=$(LC_ALL=C tr -dc 'a-z0-9' < /dev/urandom | head -c 10)
+SECRET_KEY=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 20)
+
 service mysql stop
 																																																									 systemctl stop mysql
 																																																									 systemctl disable mysql
 																																																									 pkill -9 mysqld_safe
 																																																									 pkill -9 mysqld
-																																																														sudo debconf-set-selections <<< 'mariadb-server mysql-server/root_password password iptv';
-																																																														sudo debconf-set-selections <<< 'mariadb-server mysql-server/root_password_again password iptv';
-																																																												 		sudo debconf-set-selections <<< 'mysql-server-5.5 mysql-server/root_password password iptv';
-																																																												 		sudo debconf-set-selections <<< 'mysql-server-5.5 mysql-server/root_password_again password iptv';
-																																																												 		sudo debconf-set-selections <<< 'mysql-server-5.6 mysql-server/root_password password iptv';
-																																																												 		sudo debconf-set-selections <<< 'mysql-server-5.6 mysql-server/root_password_again password iptv';
-																																																												 		sudo debconf-set-selections <<< 'mysql-server-5.7 mysql-server/root_password password iptv';
-																																																												 		sudo debconf-set-selections <<< 'mysql-server-5.7 mysql-server/root_password_again password iptv';
-																																																												 		sudo debconf-set-selections <<< 'mysql-server mysql-server/root_password password iptv';
-																																																												 		sudo debconf-set-selections <<< 'mysql-server mysql-server/root_password_again password iptv';
+																																																														sudo debconf-set-selections <<< 'mariadb-server mysql-server/root_password password ${ROOT_DB_PASS}';
+																																																														sudo debconf-set-selections <<< 'mariadb-server mysql-server/root_password_again password ${ROOT_DB_PASS}';
+																																																												 		sudo debconf-set-selections <<< 'mysql-server-5.5 mysql-server/root_password password ${ROOT_DB_PASS}';
+																																																												 		sudo debconf-set-selections <<< 'mysql-server-5.5 mysql-server/root_password_again password ${ROOT_DB_PASS}';
+																																																												 		sudo debconf-set-selections <<< 'mysql-server-5.6 mysql-server/root_password password ${ROOT_DB_PASS}';
+																																																												 		sudo debconf-set-selections <<< 'mysql-server-5.6 mysql-server/root_password_again password ${ROOT_DB_PASS}';
+																																																												 		sudo debconf-set-selections <<< 'mysql-server-5.7 mysql-server/root_password password ${ROOT_DB_PASS}';
+																																																												 		sudo debconf-set-selections <<< 'mysql-server-5.7 mysql-server/root_password_again password ${ROOT_DB_PASS}';
+																																																												 		sudo debconf-set-selections <<< 'mysql-server mysql-server/root_password password ${ROOT_DB_PASS}';
+																																																												 		sudo debconf-set-selections <<< 'mysql-server mysql-server/root_password_again password ${ROOT_DB_PASS}';
 																																																												 		sudo apt-get -y install mariadb-server systemd;
 																																																												 rm -rf /etc/mysql/mariadb.cnf; mv /home/midnightstreamer/iptv_midnight_streamer/my_deb.cnf /etc/mysql/mariadb.cnf
 																																																												 sed -i 's/{DB_PORT}/7999/g' /etc/mysql/mariadb.cnf
@@ -441,29 +450,33 @@ service mysql stop
 																																																												 service mariadb restart
 																																																												 service mysql restart
 																																																												 echo -e "${YELLOW}\nPLEASE WAIT. DON'T INTERRUPT THE INSTALLATION${NC}\n"
-																																																												 mysql -u root -p"iptv" -e "DROP DATABASE IF EXISTS midnight_iptv;CREATE DATABASE midnight_iptv CHARACTER SET utf8 COLLATE utf8_general_ci;DROP DATABASE IF EXISTS midnight_migrate;CREATE DATABASE midnight_migrate CHARACTER SET utf8 COLLATE utf8_general_ci;"
-																																																									 			 mysql -u root -p"iptv" midnight_iptv < /home/midnightstreamer/iptv_midnight_streamer/fresh_install.sql
-																																																									 			 mysql -u root -p"iptv" midnight_iptv -e "INSERT INTO servers (id, name, max_allowed_connections, guaranteed_speed, http_port, https_port, rtmp_port, server_ip, hostname, ssh_password, ssh_port, http_proxy_port, https_proxy_port, main, mysql_persistent_connections, fastcgi_services, ca, geoip_lb, isp_lb, do_update, disabled, version) VALUES (1, 'Main Server', 1000, 1000, '8000', '8001', '8002', '127.0.0.1', null, '', 22, 80, 443, 1, 0, 3, '$(cat /home/midnightstreamer/iptv_midnight_streamer/nginx/conf/server.crt)' , 0, 0, 0, 0, '5.9.1');
+																																																												 mysql -u root -p"${ROOT_DB_PASS}" -e "DROP DATABASE IF EXISTS midnight_iptv;CREATE DATABASE midnight_iptv CHARACTER SET utf8 COLLATE utf8_general_ci;DROP DATABASE IF EXISTS midnight_migrate;CREATE DATABASE midnight_migrate CHARACTER SET utf8 COLLATE utf8_general_ci;"
+																																																									 			 mysql -u root -p"${ROOT_DB_PASS}" midnight_iptv < /home/midnightstreamer/iptv_midnight_streamer/fresh_install.sql
+																																																									 			 mysql -u root -p"${ROOT_DB_PASS}" midnight_iptv -e "INSERT INTO servers (id, name, max_allowed_connections, guaranteed_speed, http_port, https_port, rtmp_port, server_ip, hostname, ssh_password, ssh_port, http_proxy_port, https_proxy_port, main, mysql_persistent_connections, fastcgi_services, ca, geoip_lb, isp_lb, do_update, disabled, version) VALUES (1, 'Main Server', 1000, 1000, '8000', '8001', '8002', '$SERVER_IP', null, '', 22, 80, 443, 1, 1, 3, '$(cat /home/midnightstreamer/iptv_midnight_streamer/nginx/conf/server.crt)' , 0, 0, 0, 0, '5.9.1');
 																																																									 																														 INSERT INTO syncs (server_id, name) VALUES (1, 'cronjobs');
 																																																									 																														 INSERT INTO syncs (server_id, name) VALUES (1, 'blocked_ips');
 																																																									 																														 INSERT INTO syncs (server_id, hash, name) VALUES (1, 'eyJodHRwX3BvcnQiOjgwMDAsImh0dHBzX3BvcnQiOjgwMDEsInJ0bXBfcG9ydCI6ODAwMiwiYWRkaXRpb25hbF9odHRwX3BvcnRzIjpudWxsLCJhZGRpdGlvbmFsX2h0dHBzX3BvcnRzIjpudWxsLCJwcm94eV9wb3J0IjowLCJwcm94eV9wYXNzd29yZCI6bnVsbCwiZmFzdGNnaV9zZXJ2aWNlcyI6IjMiLCJob3N0bmFtZSI6bnVsbCwiZW5hYmxlX2lwdjYiOmZhbHNlLCJhbGxvd19leHRlcm5hbF9zY3JpcHRzIjpmYWxzZSwibGV0c2VuY3J5cHQiOmZhbHNlLCJ1cHN0cmVhbV9zZXJ2ZXJfaWQiOm51bGwsImh0dHBfcHJveHlfcG9ydCI6ODAsImh0dHBfcHJveHlfcG9ydCI6NDQzLCJhZGRpdGlvbmFsX25naW54X2NvbmYiOm51bGx9', 'settings');
 																																																									 																														 INSERT INTO syncs (server_id, hash, name) VALUES (1, 'f40ed93c8db99e2537a1fb3ab77e50b175e9aed9af80a03b821ad2702c32b64dfab24badbc71ac0ec6d15f62a49c485f9efd7e910d10a5b4aaf064c7066345b98ZyZWxeZ4ht5r3aK7oBHbnGAocXxu32ANZO6fgr/A2BWITfRzx8oTRA+rFT1+fmDwYjA6Jtj2cmG5Y3SKL6r77h8cKfOUnYfCeeMSL7KTwgWUsRId645fBRjLh1G38NAVemDOPSU42NXoLiq3kB1xqCMiTa045LCrrKH91KJYoEvysPBowpxrodh9uGMUBLzbK08EJpgYDfk2l5ojbkIbxzNrDNfydTlTF5hN7fcfx9S03Yx/U/pcle31KpCYwG1jY0tXDYtHnzWUe2F/6cmx8IR8XqVBGgUvLmoKtaTCrGLc7OzE+5qB/l2VIt27eO9X/2Wb/Ger0FcMfuUBI41YQ==', 'config');
 																																																									 																														 INSERT INTO administrators (username, password, email, language, modern_dashboard, anim) VALUES ('admin', '2cd71063c6a79832cdfeb889f4c072e425067fe2', 'example@domain.com', 'en', 1, 1);
-																																																									 																														 UPDATE settings SET admin_paths = '["\"admin\""]', preview_pass = 'hn6SImdyx7', stalker_key = '02230129b6ad71bae0292032450090cd', api_key = 'dtqVa5xwoU';
-																																																									 																														 GRANT ALL PRIVILEGES ON midnight_iptv.* TO 'midnightstreamer'@'localhost' IDENTIFIED BY 'pglauD4F0L';
+																																																									 																														 UPDATE settings SET admin_paths = '["\"${ADMIN_PATH}\""]', preview_pass = '${PREVIEW_PASS}', stalker_key = '${STALKER_KEY}', api_key = '${API_KEY}', favicon_url = '/${FAVICON}.ico', secret_key = '${SECRET_KEY}';
+																																																									 																														 GRANT ALL PRIVILEGES ON midnight_iptv.* TO 'midnightstreamer'@'localhost' IDENTIFIED BY '${MIDNIGHT_DB_PASS}';
 																																																									 																														 GRANT SELECT ON mysql.proc to 'midnightstreamer'@'localhost';
-																																																									 																														 GRANT SUPER ON *.* TO 'midnightstreamer'@'localhost' IDENTIFIED BY 'pglauD4F0L';
-																																																									 																														 GRANT ALL PRIVILEGES ON midnight_iptv.* TO 'midnightstreamer'@'%' IDENTIFIED BY 'pglauD4F0L';
+																																																									 																														 GRANT SUPER ON *.* TO 'midnightstreamer'@'localhost' IDENTIFIED BY '${MIDNIGHT_DB_PASS}';
+																																																									 																														 GRANT ALL PRIVILEGES ON midnight_iptv.* TO 'midnightstreamer'@'%' IDENTIFIED BY '${MIDNIGHT_DB_PASS}';
 																																																									 																														 GRANT SELECT ON mysql.proc to 'midnightstreamer'@'%';
-																																																									 																														 GRANT SUPER ON *.* TO 'midnightstreamer'@'%' IDENTIFIED BY 'pglauD4F0L';
-																																																									 																														 GRANT ALL PRIVILEGES ON midnight_migrate.* TO 'midnightstreamer'@'127.0.0.1' IDENTIFIED BY 'pglauD4F0L' WITH GRANT OPTION;
-																																																																																							 GRANT ALL PRIVILEGES ON midnight_migrate.* TO 'midnightstreamer'@'localhost' IDENTIFIED BY 'pglauD4F0L' WITH GRANT OPTION;
-																																																																																							 GRANT ALL PRIVILEGES ON midnight_migrate.* TO 'midnightstreamer'@'%' IDENTIFIED BY 'pglauD4F0L' WITH GRANT OPTION;
+																																																									 																														 GRANT SUPER ON *.* TO 'midnightstreamer'@'%' IDENTIFIED BY '${MIDNIGHT_DB_PASS}';
+																																																									 																														 GRANT ALL PRIVILEGES ON midnight_migrate.* TO 'midnightstreamer'@'127.0.0.1' IDENTIFIED BY '${MIDNIGHT_DB_PASS}' WITH GRANT OPTION;
+																																																																																							 GRANT ALL PRIVILEGES ON midnight_migrate.* TO 'midnightstreamer'@'localhost' IDENTIFIED BY '${MIDNIGHT_DB_PASS}' WITH GRANT OPTION;
+																																																																																							 GRANT ALL PRIVILEGES ON midnight_migrate.* TO 'midnightstreamer'@'%' IDENTIFIED BY '${MIDNIGHT_DB_PASS}' WITH GRANT OPTION;
 																																																									 																														 FLUSH PRIVILEGES;"
 
 rm -rf /home/midnightstreamer/iptv_midnight_streamer/my_deb.cnf
 rm -rf /home/midnightstreamer/iptv_midnight_streamer/my_rh.cnf
 rm -rf /home/midnightstreamer/iptv_midnight_streamer/fresh_install.sql
+
+ln -s /home/midnightstreamer/iptv_midnight_streamer/wwwdir/admin /home/midnightstreamer/iptv_midnight_streamer/wwwdir/${ADMIN_PATH}
+
+mv /home/midnightstreamer/iptv_midnight_streamer/wwwdir/favicon.ico /home/midnightstreamer/iptv_midnight_streamer/wwwdir/${FAVICON}.ico
 
 tee /etc/rsyslog.d/00-midnightstreamer.conf > /dev/null <<EOT 
 cron.notice     										-/var/log/syslog
@@ -517,9 +530,9 @@ ntpdate ntp.ubuntu.com
 echo -e "${OKCYAN}\n\nInstallation complete\041\n${NC}"
 echo -e "${OKCYAN}You can access your panel visiting:\n${NC}"
 echo -e "${OKCYAN} ----------------------------------"
-echo -e "${OKCYAN}  http://$SERVER_IP:8000/admin${NC}"
+echo -e "${OKCYAN}  http://$SERVER_IP:8000/${ADMIN_PATH}${NC}"
 echo -e "${OKCYAN}  Username: admin\n  Password: iptv${NC}"
 echo -e "${OKCYAN} ----------------------------------"
-echo -e "${OKCYAN}\n MariaDB root password: iptv\n MariaDB midnightstreamer password: pglauD4F0L${NC}\n"
+echo -e "${OKCYAN}\n MariaDB root password: ${ROOT_DB_PASS}\n MariaDB midnightstreamer password: ${MIDNIGHT_DB_PASS}${NC}\n"
 
 history -c
