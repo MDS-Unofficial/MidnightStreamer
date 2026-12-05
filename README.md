@@ -103,7 +103,7 @@ You can find the complete panel/player API documentation in the left menu -> Mid
 * Full Rebuild the LBs from the UI
 
 ## Security
-All unauthorized attempts land on an Nginx 404 page, making it impossible for scanners to fingerprint scripts or directories.
+All unauthorized attempts land on an Nginx 404 page making it impossible for scanners to fingerprint scripts or directories.
 
 To be 100% undetectable
 * Rename the stalker portal directory /c to a long random string before deploying MAGs (use symlinks for multiple portal endpoints)
