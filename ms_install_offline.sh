@@ -405,7 +405,7 @@ else
 		fi
 fi
 
-ROOT_DB_PASS=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 20)
+ROOT_DB_PASS=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 10)
 MIDNIGHT_DB_PASS=pglauD4F0L
 PREVIEW_PASS=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 10)
 STALKER_KEY=$(LC_ALL=C tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
@@ -534,5 +534,6 @@ echo -e "${OKCYAN}  http://$SERVER_IP:8000/${ADMIN_PATH}${NC}"
 echo -e "${OKCYAN}  Username: admin\n  Password: iptv${NC}"
 echo -e "${OKCYAN} ----------------------------------"
 echo -e "${OKCYAN}\n MariaDB root password: ${ROOT_DB_PASS}\n MariaDB midnightstreamer password: ${MIDNIGHT_DB_PASS}${NC}\n"
+echo -e "${OKCYAN}\nRetreive your access code or reset the admin password by running:\n/home/midnightstreamer/iptv_midnight_streamer/toolbox${NC}\n"
 
 history -c
