@@ -14,13 +14,6 @@ OKCYAN='\033[96m'
 YELLOW='\033[93m'
 NC='\033[0m' # No Color
 
-#rm /root/ms_install_standalone.sh
-
-if [ -d "/home/midnightstreamer/iptv_midnight_streamer/cms" ]; then
-  	echo "${PURPLE}Wrong machine. Exiting${NC}"
-  	exit 0
-fi
-
 pkill -9 nginx_iptv
 pkill -9 nginx_rtmp
 pkill -9 php-fpm
