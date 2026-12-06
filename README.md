@@ -97,7 +97,7 @@ You can find the complete panel/player API documentation in the left menu -> Mid
 
 ## How to update an existing panel
 * Take a backup and download it
-* Reinstall the panel (no need to uninstall - newer installations will overwrite old ones)
+* Reinstall the panel (newer installations will overwrite old ones)
 * Upload the gz backup to /home/midnightstreamer/iptv_midnight_streamer/backups/
 * Restore the backup from the UI
 * Full Rebuild the LBs from the UI
