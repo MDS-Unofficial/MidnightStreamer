@@ -521,12 +521,12 @@ runuser -l midnightstreamer -c '/home/midnightstreamer/iptv_midnight_streamer/ph
 ntpdate ntp.ubuntu.com
 
 echo -e "${OKCYAN}\n\nInstallation complete\041\n${NC}"
-echo -e "${OKCYAN}You can access your panel visiting:\n${NC}"
+echo -e "${OKCYAN}Access your panel by visiting:\n${NC}"
 echo -e "${OKCYAN} ----------------------------------"
 echo -e "${OKCYAN}  http://$SERVER_IP:8000/${ADMIN_PATH}${NC}"
 echo -e "${OKCYAN}  Username: admin\n  Password: iptv${NC}"
 echo -e "${OKCYAN} ----------------------------------"
 echo -e "${OKCYAN}\n MariaDB root password: ${ROOT_DB_PASS}\n MariaDB midnightstreamer password: ${MIDNIGHT_DB_PASS}${NC}\n"
-echo -e "${OKCYAN}\nRetreive your access code or reset the admin password by running:\n/home/midnightstreamer/iptv_midnight_streamer/toolbox${NC}\n"
+echo -e "${OKCYAN}\nYou can retreive your access code or reset the admin password by running:\n/home/midnightstreamer/iptv_midnight_streamer/toolbox${NC}\n"
 
 history -c
