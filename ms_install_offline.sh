@@ -177,10 +177,6 @@ echo "kernel.shmall=134217728" >> /etc/sysctl.conf
 
 sysctl -p
 
-#echo "/home/midnightstreamer/iptv_midnight_streamer/lib" > /etc/ld.so.conf.d/midnightstreamer.conf
-
-#ldconfig
-
 echo "#!/bin/sh" > /etc/init.d/midnightstreamer_panel
 echo "### BEGIN INIT INFO" >> /etc/init.d/midnightstreamer_panel
 echo "# Provides:          Midnightstreamer" >> /etc/init.d/midnightstreamer_panel
@@ -481,9 +477,6 @@ EOT
 
 systemctl restart rsyslog
 
-#service rsyslog stop
-#systemctl disable rsyslog
-
 chown midnightstreamer:midnightstreamer /home/midnightstreamer/iptv_midnight_streamer -R
 
 echo "*/1 * * * * /home/midnightstreamer/iptv_midnight_streamer/php/bin/php /home/midnightstreamer/iptv_midnight_streamer/wwwdir/index.php startup # MidnightStreamer IPTV Panel" > /tmp/crontab.txt
@@ -502,17 +495,11 @@ runuser -l midnightstreamer -c 'crontab /tmp/crontab.txt'
 
 rm -rf /tmp/crontab.txt
 
-#echo "0 */5 * * * sync && echo 3 | sudo tee /proc/sys/vm/drop_caches # MidnightStreamer IPTV Panel" > /tmp/crontab.txt
-
-#crontab /tmp/crontab.txt
-
 if [ $p = "apt-get" ]; then
 		service cron restart
 else
 		service crond restart
 fi
-
-#rm -rf /tmp/crontab.txt
 
 sh /home/midnightstreamer/iptv_midnight_streamer/start_services.sh
 
