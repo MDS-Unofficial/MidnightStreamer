@@ -116,7 +116,7 @@ To boost performance in case of 12k+ concurrent clients on a single LB increase 
 This distribution is a reinstall backup for those using v5.9.1. This repository will be updated from time to time only for security purposes.
 
 ## Sour note
-Unfortunately the only website still covering IPTV stuff—iptvtools.io—tries to mislead people so they can push their own sponsored panels. They do this, for example by breaking down a cracked MDS license system without mentioning that it's a crack, not the actual licensing system, or other nonsense not worth mentioning.
+Unfortunately the only website still covering IPTV stuff—iptvtools.io—tries to mislead people so they can push their own sponsored panels. They do this, for example by breaking down a cracked license system without mentioning that it's a crack, not the actual MDS licensing system, or other nonsense not worth mentioning.
 
 * <a href="https://github.com/MDS-Unofficial/MidnightStreamer">Github</a>
 
