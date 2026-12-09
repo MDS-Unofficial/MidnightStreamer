@@ -109,6 +109,7 @@ To be 100% undetectable
 * Rename the stalker portal directory /c to a long random string before deploying MAGs (use symlinks for multiple portal endpoints)
 * Keep the web player disabled in general settings
 * Keep the secure mysql option enabled in general settings
+* Change the default RTMP port number to all servers
 
 
 To boost performance in case of 12k+ concurrent clients on a single LB increase the Total FastCGI Services in the server settings.
