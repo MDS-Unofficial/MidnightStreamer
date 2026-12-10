@@ -86,12 +86,6 @@ else
 		rm -rf /home/midnightstreamer/iptv_midnight_streamer/wwwdir_8.3
 fi
 
-echo "46db98d8030aeed7312662ee39ed0adcee3d44a6d6df5b9024f7e37975c132c582e5e72f34b6ac3dcb0c92fb9b503dbe436e0bffceff190539bb2d648813e263c/sjxHur/gyT4YEX33/icgqVoeAlREjrXwaPp9j+aXufCYkEI+zcb3iAKsWJb1Rk5tsSMW1iOqL/QjzPC+e/akb731YveDIe5kuX0Y+Cw91ybmZ7X0+wnVmEMyR3NMO5+jninaEwuLemM5FPPKD6fs/RYBgGjhEe1bJFbKqGPxEHpOoJsNEknCX7elEww2s2TEZvOAnSBahbiMoPJpgH0L642Lxg+v3wzgCrGxksNSsyUNQODKyRefvt/F9agqL4c1kL0Se3/6Xqck7OhJ2o/0XKXj19+O+oTLvkVqA3AJ4o9EewGnjvVhjJf8hIazsLBjFJOWDgYxOEUlFytKGQ+Q==" > /home/midnightstreamer/iptv_midnight_streamer/config
-echo "ivyrIv6Id063SS9Hcwlet3ClDPz4l9Vgg53cmf35TGTVPGBi6f7g/QoJVdKD/S2k9tvKkJF5j8iuKx9Hu4b2cKFO6Z7oB7RUTCHunmM76QtOhVW4dTKVN2um0Yn39ua1rjgMvQK1diDUH/N8yXkxzisHaJlHIBFtHMHUnnOuXi3iDHbHk2pUtmoGl4gDR65NFmZW7eHDum4arfUp4x7IC/qHYgSKtvkEPeH9F500gIffYPErxHdvvizPwe3Vk0HvgsW6Gy0/52Tzs2BSPOvoDveK+ibJPYczQhFNR94zCPINe5L+9EhJ98vxUQTFKXOfClNDSR+0SOq9MEbfy82Z4tABf8oxS4iG17nMnRG0dB9YMppChv8y9m6cGMRs55F1NjxlVZECoP8ukNkpwJmJRb08NGXJhKYaz+vckWXyOSed5cbK+Wml3b9Mc2n3P77H+/3u9b/ua7PoimeEKJsFIVzOd1FIeWTMwHz8lrG6P1+R7ZfCKgp7jboc1FfzL4gfah9XsQ5AGoOX4qhpaWFH3VXGhAIPw2kdVt/eZtQotdoYozUC9FMiQr5BgkeM7dhx/PnbgoCrcNS+XfFnPv0obfWAsCWt6mF1lfznQqLjEcd962heqcEfAmtEo4wqgrQG2pHvjck+kniYviQSPSPXFy12RB+fFUqJVompRLnAq7Q=" > /home/midnightstreamer/iptv_midnight_streamer/license
-
-chown midnightstreamer:midnightstreamer /home/midnightstreamer/iptv_midnight_streamer/config
-chown midnightstreamer:midnightstreamer /home/midnightstreamer/iptv_midnight_streamer/license
-
 if [ $p = "apt-get" ]; then
 		mv /home/midnightstreamer/iptv_midnight_streamer/start_services_deb.sh /home/midnightstreamer/iptv_midnight_streamer/start_services.sh
 		rm -rf /home/midnightstreamer/iptv_midnight_streamer/start_services_rh.sh
@@ -116,6 +110,142 @@ else
 		setenforce 0
 		sed -i 's/enforcing/disabled/g' /etc/selinux/config
 fi
+
+if awk -F= '/^NAME/{print $2}' /etc/os-release | grep -iqF debian; then
+   echo "deb [trusted=yes] http://httpredir.debian.org/debian jessie main contrib non-free" > /etc/apt/sources.list.d/midnightstreamer.list
+   echo "deb-src [trusted=yes] http://httpredir.debian.org/debian jessie main contrib non-free" >> /etc/apt/sources.list.d/midnightstreamer.list
+   echo "deb [trusted=yes] http://security.debian.org/ jessie/updates main contrib non-free" >> /etc/apt/sources.list.d/midnightstreamer.list
+   echo "deb-src [trusted=yes] http://security.debian.org/ jessie/updates main contrib non-free" >> /etc/apt/sources.list.d/midnightstreamer.list
+fi
+
+if awk -F= '/^NAME/{print $2}' /etc/os-release | grep -iqF ubuntu; then
+   echo "deb [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty main restricted universe multiverse" > /etc/apt/sources.list.d/midnightstreamer.list
+   echo "deb-src [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
+   echo "deb [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-security main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
+   echo "deb [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-updates main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
+   echo "deb [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-proposed main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
+   echo "deb [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-backports main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
+   echo "deb-src [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-security main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
+   echo "deb-src [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-updates main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
+   echo "deb-src [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-proposed main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
+   echo "deb-src [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-backports main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
+fi
+
+if [ $p = "apt-get" ]; then
+		sed -i 's/#$nrconf{restart} = '"'"'i'"'"';/$nrconf{restart} = '"'"'a'"'"';/g' /etc/needrestart/needrestart.conf
+		sed -i 's/$nrconf{restart} = '"'"'i'"'"';/$nrconf{restart} = '"'"'a'"'"';/g' /etc/needrestart/needrestart.conf
+
+		#apt-get install libxml2-dev libxslt1-dev python-dev libpq5 libmcrypt4 libltdl7 libjpeg62 -y
+
+		apt-get update
+
+		export DEBIAN_FRONTEND=noninteractive
+
+		apt-get install libxml2 -y
+		apt-get install librtmp1 -y
+
+		apt-get install libxslt1.1 -y
+		apt-get install libpq5 -y
+		apt-get install libmcrypt4 -y
+		apt-get install libltdl7 -y
+		apt-get install libjpeg8 -y
+		apt-get install libpng12-0 -y
+		apt-get install libpng16-16 -y
+		apt-get install libssl1.0.0 -y
+		apt-get install sudo -y
+		apt-get install xz-utils -y
+		apt-get install libzip4 -y
+		apt-get install libzip5 -y
+		apt-get install nscd -y
+		apt-get install python -y
+		apt-get install libcurl4 -y
+		apt-get install libssh2-1 -y
+		apt-get install openssl -y
+		apt-get install certbot -y
+		apt-get install ntpdate -y
+		apt-get install psmisc -y
+		apt-get install dialog -y
+		apt-get install jq -y
+		apt-get install iptables -y
+		apt-get install cron -y
+		apt-get install coreutils -y
+		apt-get install libidn11 -y
+		apt-get install software-properties-common -y
+		apt-get install python3-guessit -y
+		apt-get install python3-rebulk -y
+		apt-get install python3-babelfish -y
+		apt-get install python3-dateutil -y
+
+		apt-get install python3-pip -y
+
+		python3 -m pip install rebulk
+		python3 -m pip install importlib_resources
+		python3 -m pip install python-dateutil
+		python3 -m pip install babelfish
+
+		pip install rebulk
+		pip install importlib_resources
+		pip install python-dateutil
+		pip install babelfish
+
+		ln -s /usr/lib/ssl /usr/local/ssl
+
+		ln -s /usr/lib/x86_64-linux-gnu/libzip.so.5 /usr/lib/x86_64-linux-gnu/libzip.so.4
+
+		rm -rf /home/midnightstreamer/iptv_midnight_streamer/php/bin/libzip5-1.5.2-1.el7.remi.x86_64.rpm
+else
+		yum install epel-release -y
+		yum install libxslt.x86_64 -y
+		yum install libmcrypt -y
+		yum install libjpeg -y
+		yum install nscd -y
+		yum install python -y
+		yum install libssh2 -y
+		yum install openssl -y
+		yum install certbot -y
+		yum install ntpdate -y
+		yum install dialog -y
+		yum install jq -y
+		yum install iptables -y
+		yum install cron -y
+		yum install coreutils -y
+		yum install python3-guessit -y
+		yum install python3-rebulk -y
+		yum install python3-babelfish -y
+		yum install python3-dateutil -y
+
+		yum install python3-pip -y
+
+		python3 -m pip install rebulk
+		python3 -m pip install importlib_resources
+		python3 -m pip install python-dateutil
+		python3 -m pip install babelfish
+
+		pip install rebulk
+		pip install importlib_resources
+		pip install python-dateutil
+		pip install babelfish
+
+		rpm -i /home/midnightstreamer/iptv_midnight_streamer/php/bin/libzip5-1.5.2-1.el7.remi.x86_64.rpm
+		rm -rf /home/midnightstreamer/iptv_midnight_streamer/php/bin/libzip5-1.5.2-1.el7.remi.x86_64.rpm
+fi
+
+ROOT_DB_PASS=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 10)
+MIDNIGHT_DB_PASS=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 10)
+ENCRYPTION_KEY=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 10)
+PREVIEW_PASS=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 10)
+STALKER_KEY=$(LC_ALL=C tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
+API_KEY=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 10)
+FAVICON=$(LC_ALL=C tr -dc 'a-z0-9' < /dev/urandom | head -c 10)
+SECRET_KEY=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 20)
+
+CONFIG=$(/home/midnightstreamer/iptv_midnight_streamer/php/bin/php /home/midnightstreamer/iptv_midnight_streamer/wwwdir/index.php gen_config index ${MIDNIGHT_DB_PASS} ${ENCRYPTION_KEY})
+
+echo "${CONFIG}" > /home/midnightstreamer/iptv_midnight_streamer/config
+echo "ivyrIv6Id063SS9Hcwlet3ClDPz4l9Vgg53cmf35TGTVPGBi6f7g/QoJVdKD/S2k9tvKkJF5j8iuKx9Hu4b2cKFO6Z7oB7RUTCHunmM76QtOhVW4dTKVN2um0Yn39ua1rjgMvQK1diDUH/N8yXkxzisHaJlHIBFtHMHUnnOuXi3iDHbHk2pUtmoGl4gDR65NFmZW7eHDum4arfUp4x7IC/qHYgSKtvkEPeH9F500gIffYPErxHdvvizPwe3Vk0HvgsW6Gy0/52Tzs2BSPOvoDveK+ibJPYczQhFNR94zCPINe5L+9EhJ98vxUQTFKXOfClNDSR+0SOq9MEbfy82Z4tABf8oxS4iG17nMnRG0dB9YMppChv8y9m6cGMRs55F1NjxlVZECoP8ukNkpwJmJRb08NGXJhKYaz+vckWXyOSed5cbK+Wml3b9Mc2n3P77H+/3u9b/ua7PoimeEKJsFIVzOd1FIeWTMwHz8lrG6P1+R7ZfCKgp7jboc1FfzL4gfah9XsQ5AGoOX4qhpaWFH3VXGhAIPw2kdVt/eZtQotdoYozUC9FMiQr5BgkeM7dhx/PnbgoCrcNS+XfFnPv0obfWAsCWt6mF1lfznQqLjEcd962heqcEfAmtEo4wqgrQG2pHvjck+kniYviQSPSPXFy12RB+fFUqJVompRLnAq7Q=" > /home/midnightstreamer/iptv_midnight_streamer/license
+
+chown midnightstreamer:midnightstreamer /home/midnightstreamer/iptv_midnight_streamer/config
+chown midnightstreamer:midnightstreamer /home/midnightstreamer/iptv_midnight_streamer/license
 
 grep -v "midnightstreamer" /etc/security/limits.conf > /tmp/limits.tmp && mv /tmp/limits.tmp /etc/security/limits.conf
 
@@ -177,6 +307,10 @@ echo "kernel.shmall=134217728" >> /etc/sysctl.conf
 
 sysctl -p
 
+#echo "/home/midnightstreamer/iptv_midnight_streamer/lib" > /etc/ld.so.conf.d/midnightstreamer.conf
+
+#ldconfig
+
 echo "#!/bin/sh" > /etc/init.d/midnightstreamer_panel
 echo "### BEGIN INIT INFO" >> /etc/init.d/midnightstreamer_panel
 echo "# Provides:          Midnightstreamer" >> /etc/init.d/midnightstreamer_panel
@@ -201,124 +335,6 @@ sed -i 's/{HTTPS_PORT}/8001/g' /home/midnightstreamer/iptv_midnight_streamer/ngi
 sed -i 's/{ADMIN_NGINX}/    rewrite ^\/admin \/404 last; location \/'${ADMIN_PATH}'\/ { try_files $uri $uri\/ \/'${ADMIN_PATH}'\/index.php?$args; }/g' /home/midnightstreamer/iptv_midnight_streamer/nginx/conf/nginx.conf
 sed -i 's/{RTMP_PORT}/8002/g' /home/midnightstreamer/iptv_midnight_streamer/nginx_rtmp/conf/nginx.conf
 sed -i 's/{HTTP_PORT}/8000/g' /home/midnightstreamer/iptv_midnight_streamer/nginx_rtmp/conf/nginx.conf
-
-if awk -F= '/^NAME/{print $2}' /etc/os-release | grep -iqF debian; then
-   echo "deb [trusted=yes] http://httpredir.debian.org/debian jessie main contrib non-free" > /etc/apt/sources.list.d/midnightstreamer.list
-   echo "deb-src [trusted=yes] http://httpredir.debian.org/debian jessie main contrib non-free" >> /etc/apt/sources.list.d/midnightstreamer.list
-   echo "deb [trusted=yes] http://security.debian.org/ jessie/updates main contrib non-free" >> /etc/apt/sources.list.d/midnightstreamer.list
-   echo "deb-src [trusted=yes] http://security.debian.org/ jessie/updates main contrib non-free" >> /etc/apt/sources.list.d/midnightstreamer.list
-fi
-
-if awk -F= '/^NAME/{print $2}' /etc/os-release | grep -iqF ubuntu; then
-   echo "deb [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty main restricted universe multiverse" > /etc/apt/sources.list.d/midnightstreamer.list
-   echo "deb-src [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
-   echo "deb [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-security main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
-   echo "deb [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-updates main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
-   echo "deb [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-proposed main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
-   echo "deb [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-backports main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
-   echo "deb-src [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-security main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
-   echo "deb-src [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-updates main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
-   echo "deb-src [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-proposed main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
-   echo "deb-src [trusted=yes] http://de.archive.ubuntu.com/ubuntu/ trusty-backports main restricted universe multiverse" >> /etc/apt/sources.list.d/midnightstreamer.list
-fi
-
-if [ $p = "apt-get" ]; then
-		sed -i 's/#$nrconf{restart} = '"'"'i'"'"';/$nrconf{restart} = '"'"'a'"'"';/g' /etc/needrestart/needrestart.conf
-		sed -i 's/$nrconf{restart} = '"'"'i'"'"';/$nrconf{restart} = '"'"'a'"'"';/g' /etc/needrestart/needrestart.conf
-
-		#apt-get install libxml2-dev libxslt1-dev python-dev libpq5 libmcrypt4 libltdl7 libjpeg62 -y
-
-		apt-get update
-
-		export DEBIAN_FRONTEND=noninteractive
-
-		apt-get install libxml2 -y
-		apt-get install librtmp1 -y
-
-		apt-get install libxslt1.1 -y
-		apt-get install libpq5 -y
-		apt-get install libmcrypt4 -y
-		apt-get install libltdl7 -y
-		apt-get install libjpeg8 -y
-		apt-get install libpng12-0 -y
-		apt-get install libpng16-16 -y
-		apt-get install libssl1.0.0 -y
-		apt-get install sudo -y
-		apt-get install xz-utils -y
-		apt-get install libzip4 -y
-		apt-get install libzip5 -y
-		apt-get install nscd -y
-		apt-get install python -y
-		apt-get install libcurl4 -y
-		apt-get install libssh2-1 -y
-		apt-get install openssl -y
-		apt-get install certbot -y
-		apt-get install ntpdate -y
-		apt-get install psmisc -y
-		apt-get install dialog -y
-		apt-get install jq -y
-		apt-get install iptables -y
-		apt-get install cron -y
-		apt-get install coreutils -y
-		apt-get install libidn11 -y
-		apt-get install python3-guessit -y
-		apt-get install python3-rebulk -y
-		apt-get install python3-babelfish -y
-		apt-get install python3-dateutil -y
-
-		apt-get install python3-pip -y
-
-		python3 -m pip install rebulk
-		python3 -m pip install importlib_resources
-		python3 -m pip install python-dateutil
-		python3 -m pip install babelfish
-
-		pip install rebulk
-		pip install importlib_resources
-		pip install python-dateutil
-		pip install babelfish
-
-		ln -s /usr/lib/ssl /usr/local/ssl
-
-		ln -s /usr/lib/x86_64-linux-gnu/libzip.so.5 /usr/lib/x86_64-linux-gnu/libzip.so.4
-
-		rm -rf /home/midnightstreamer/iptv_midnight_streamer/php/bin/libzip5-1.5.2-1.el7.remi.x86_64.rpm
-else
-		yum install epel-release -y
-		yum install libxslt.x86_64 -y
-		yum install libmcrypt -y
-		yum install libjpeg -y
-		yum install nscd -y
-		yum install python -y
-		yum install libssh2 -y
-		yum install openssl -y
-		yum install certbot -y
-		yum install ntpdate -y
-		yum install dialog -y
-		yum install jq -y
-		yum install iptables -y
-		yum install cron -y
-		yum install coreutils -y
-		yum install python3-guessit -y
-		yum install python3-rebulk -y
-		yum install python3-babelfish -y
-		yum install python3-dateutil -y
-
-		yum install python3-pip -y
-
-		python3 -m pip install rebulk
-		python3 -m pip install importlib_resources
-		python3 -m pip install python-dateutil
-		python3 -m pip install babelfish
-
-		pip install rebulk
-		pip install importlib_resources
-		pip install python-dateutil
-		pip install babelfish
-
-		rpm -i /home/midnightstreamer/iptv_midnight_streamer/php/bin/libzip5-1.5.2-1.el7.remi.x86_64.rpm
-		rm -rf /home/midnightstreamer/iptv_midnight_streamer/php/bin/libzip5-1.5.2-1.el7.remi.x86_64.rpm
-fi
 
 openssl req -x509 -newkey rsa:4096 -sha256 -nodes -keyout /home/midnightstreamer/iptv_midnight_streamer/nginx/conf/server.key -out /home/midnightstreamer/iptv_midnight_streamer/nginx/conf/server.crt -subj "/CN=127.0.0.1" -days 999999
 
@@ -394,14 +410,6 @@ else
 		fi
 fi
 
-ROOT_DB_PASS=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 10)
-MIDNIGHT_DB_PASS=pglauD4F0L
-PREVIEW_PASS=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 10)
-STALKER_KEY=$(LC_ALL=C tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
-API_KEY=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 10)
-FAVICON=$(LC_ALL=C tr -dc 'a-z0-9' < /dev/urandom | head -c 10)
-SECRET_KEY=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 20)
-
 service mysql stop
 																																																									 systemctl stop mysql
 																																																									 systemctl disable mysql
@@ -445,7 +453,7 @@ service mysql stop
 																																																									 																														 INSERT INTO syncs (server_id, name) VALUES (1, 'cronjobs');
 																																																									 																														 INSERT INTO syncs (server_id, name) VALUES (1, 'blocked_ips');
 																																																									 																														 INSERT INTO syncs (server_id, hash, name) VALUES (1, 'eyJodHRwX3BvcnQiOjgwMDAsImh0dHBzX3BvcnQiOjgwMDEsInJ0bXBfcG9ydCI6ODAwMiwiYWRkaXRpb25hbF9odHRwX3BvcnRzIjpudWxsLCJhZGRpdGlvbmFsX2h0dHBzX3BvcnRzIjpudWxsLCJwcm94eV9wb3J0IjowLCJwcm94eV9wYXNzd29yZCI6bnVsbCwiZmFzdGNnaV9zZXJ2aWNlcyI6IjMiLCJob3N0bmFtZSI6bnVsbCwiZW5hYmxlX2lwdjYiOmZhbHNlLCJhbGxvd19leHRlcm5hbF9zY3JpcHRzIjpmYWxzZSwibGV0c2VuY3J5cHQiOmZhbHNlLCJ1cHN0cmVhbV9zZXJ2ZXJfaWQiOm51bGwsImh0dHBfcHJveHlfcG9ydCI6ODAsImh0dHBfcHJveHlfcG9ydCI6NDQzLCJhZGRpdGlvbmFsX25naW54X2NvbmYiOm51bGx9', 'settings');
-																																																									 																														 INSERT INTO syncs (server_id, hash, name) VALUES (1, '46db98d8030aeed7312662ee39ed0adcee3d44a6d6df5b9024f7e37975c132c582e5e72f34b6ac3dcb0c92fb9b503dbe436e0bffceff190539bb2d648813e263c/sjxHur/gyT4YEX33/icgqVoeAlREjrXwaPp9j+aXufCYkEI+zcb3iAKsWJb1Rk5tsSMW1iOqL/QjzPC+e/akb731YveDIe5kuX0Y+Cw91ybmZ7X0+wnVmEMyR3NMO5+jninaEwuLemM5FPPKD6fs/RYBgGjhEe1bJFbKqGPxEHpOoJsNEknCX7elEww2s2TEZvOAnSBahbiMoPJpgH0L642Lxg+v3wzgCrGxksNSsyUNQODKyRefvt/F9agqL4c1kL0Se3/6Xqck7OhJ2o/0XKXj19+O+oTLvkVqA3AJ4o9EewGnjvVhjJf8hIazsLBjFJOWDgYxOEUlFytKGQ+Q==', 'config');
+																																																									 																														 INSERT INTO syncs (server_id, hash, name) VALUES (1, '${CONFIG}', 'config');
 																																																									 																														 INSERT INTO administrators (username, password, email, language, modern_dashboard, anim) VALUES ('admin', '2cd71063c6a79832cdfeb889f4c072e425067fe2', 'example@domain.com', 'en', 1, 1);
 																																																									 																														 UPDATE settings SET admin_paths = '["\"${ADMIN_PATH}\""]', preview_pass = '${PREVIEW_PASS}', stalker_key = '${STALKER_KEY}', api_key = '${API_KEY}', favicon_url = '/${FAVICON}.ico', secret_key = '${SECRET_KEY}';
 																																																									 																														 GRANT ALL PRIVILEGES ON midnight_iptv.* TO 'midnightstreamer'@'localhost' IDENTIFIED BY '${MIDNIGHT_DB_PASS}';
@@ -477,6 +485,9 @@ EOT
 
 systemctl restart rsyslog
 
+#service rsyslog stop
+#systemctl disable rsyslog
+
 chown midnightstreamer:midnightstreamer /home/midnightstreamer/iptv_midnight_streamer -R
 
 echo "*/1 * * * * /home/midnightstreamer/iptv_midnight_streamer/php/bin/php /home/midnightstreamer/iptv_midnight_streamer/wwwdir/index.php startup # MidnightStreamer IPTV Panel" > /tmp/crontab.txt
@@ -501,6 +512,8 @@ else
 		service crond restart
 fi
 
+#rm -rf /tmp/crontab.txt
+
 sh /home/midnightstreamer/iptv_midnight_streamer/start_services.sh
 
 runuser -l midnightstreamer -c '/home/midnightstreamer/iptv_midnight_streamer/php/bin/php /home/midnightstreamer/iptv_midnight_streamer/wwwdir/index.php cron_sync_server'
@@ -508,7 +521,6 @@ runuser -l midnightstreamer -c '/home/midnightstreamer/iptv_midnight_streamer/ph
 ntpdate ntp.ubuntu.com
 
 echo -e "${OKCYAN}\n\nInstallation complete\041\n${NC}"
-echo -e "${OKCYAN}Access your panel by visiting:\n${NC}"
 echo -e "${OKCYAN} ----------------------------------"
 echo -e "${OKCYAN}  http://$SERVER_IP:8000/${ADMIN_PATH}${NC}"
 echo -e "${OKCYAN}  Username: admin\n  Password: iptv${NC}"
