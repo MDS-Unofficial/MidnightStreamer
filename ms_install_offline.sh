@@ -96,6 +96,7 @@ if [ $p = "apt-get" ]; then
 		rm /home/midnightstreamer/iptv_midnight_streamer/php/bin/php_rh
 		rm /home/midnightstreamer/iptv_midnight_streamer/php/sbin/php-fpm_rh
 
+		apt-get install software-properties-common -y
 		add-apt-repository -y universe
 else
 		mv /home/midnightstreamer/iptv_midnight_streamer/start_services_rh.sh /home/midnightstreamer/iptv_midnight_streamer/start_services.sh
@@ -170,7 +171,6 @@ if [ $p = "apt-get" ]; then
 		apt-get install cron -y
 		apt-get install coreutils -y
 		apt-get install libidn11 -y
-		apt-get install software-properties-common -y
 		apt-get install python3-guessit -y
 		apt-get install python3-rebulk -y
 		apt-get install python3-babelfish -y
@@ -306,10 +306,6 @@ echo "kernel.shmmax=134217728" >> /etc/sysctl.conf
 echo "kernel.shmall=134217728" >> /etc/sysctl.conf
 
 sysctl -p
-
-#echo "/home/midnightstreamer/iptv_midnight_streamer/lib" > /etc/ld.so.conf.d/midnightstreamer.conf
-
-#ldconfig
 
 echo "#!/bin/sh" > /etc/init.d/midnightstreamer_panel
 echo "### BEGIN INIT INFO" >> /etc/init.d/midnightstreamer_panel
@@ -485,9 +481,6 @@ EOT
 
 systemctl restart rsyslog
 
-#service rsyslog stop
-#systemctl disable rsyslog
-
 chown midnightstreamer:midnightstreamer /home/midnightstreamer/iptv_midnight_streamer -R
 
 echo "*/1 * * * * /home/midnightstreamer/iptv_midnight_streamer/php/bin/php /home/midnightstreamer/iptv_midnight_streamer/wwwdir/index.php startup # MidnightStreamer IPTV Panel" > /tmp/crontab.txt
@@ -511,8 +504,6 @@ if [ $p = "apt-get" ]; then
 else
 		service crond restart
 fi
-
-#rm -rf /tmp/crontab.txt
 
 sh /home/midnightstreamer/iptv_midnight_streamer/start_services.sh
 
