@@ -5,7 +5,7 @@
 			|_|  |_|_|\__,_|_| |_|_|\__, |_| |_|\__|____/ \__|_|  \___|\__,_|_| |_| |_|\___|_|   
 					                        |___/                                              ®
 
-			    [Installation instructions for MDS v5.9.1+rf30 - Lifetime]
+			    [Installation instructions for MDS v5.9.1+rf33 - Lifetime]
 
                                         =======================                                     
                                         = =====================                                     
@@ -83,15 +83,7 @@ You can find the complete panel/player API documentation in the left menu -> Mid
 	./ms_install_offline.sh
 	```
 
-
-3. [Optional]
-
-	```
-	echo -e "\n127.0.0.1 download.midnightstreamer.com" >> /etc/hosts
-	```
-
-
-4. Login to the panel and make sure the server IP address is correct in the server settings (LB installations will fail if the main server does not have a reachable IP configured)
+3. Login to the panel and make sure the server IP address is correct in the server settings (LB installations will fail if the main server does not have a reachable IP configured)
 
 **Enjoy**
 
