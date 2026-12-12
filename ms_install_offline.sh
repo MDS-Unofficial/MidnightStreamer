@@ -135,6 +135,7 @@ fi
 if [ $p = "apt-get" ]; then
 		sed -i 's/#$nrconf{restart} = '"'"'i'"'"';/$nrconf{restart} = '"'"'a'"'"';/g' /etc/needrestart/needrestart.conf
 		sed -i 's/$nrconf{restart} = '"'"'i'"'"';/$nrconf{restart} = '"'"'a'"'"';/g' /etc/needrestart/needrestart.conf
+		sed -i 's/#$nrconf{kernelhints} = -1;/$nrconf{kernelhints} = -1;/g' /etc/needrestart/needrestart.conf
 
 		#apt-get install libxml2-dev libxslt1-dev python-dev libpq5 libmcrypt4 libltdl7 libjpeg62 -y
 
