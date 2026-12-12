@@ -238,6 +238,8 @@ STALKER_KEY=$(LC_ALL=C tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
 API_KEY=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 10)
 FAVICON=$(LC_ALL=C tr -dc 'a-z0-9' < /dev/urandom | head -c 10)
 SECRET_KEY=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 20)
+ADMIN_SALT=$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 20)
+ADMIN_PASS=$(echo -n "${ADMIN_SALT}iptv" | sha1sum | awk '{print $1}')
 
 CONFIG=$(/home/midnightstreamer/iptv_midnight_streamer/php/bin/php /home/midnightstreamer/iptv_midnight_streamer/wwwdir/index.php gen_config index ${MIDNIGHT_DB_PASS} ${ENCRYPTION_KEY})
 
@@ -450,7 +452,7 @@ service mysql stop
 																																																									 																														 INSERT INTO syncs (server_id, name) VALUES (1, 'blocked_ips');
 																																																									 																														 INSERT INTO syncs (server_id, hash, name) VALUES (1, 'eyJodHRwX3BvcnQiOjgwMDAsImh0dHBzX3BvcnQiOjgwMDEsInJ0bXBfcG9ydCI6ODAwMiwiYWRkaXRpb25hbF9odHRwX3BvcnRzIjpudWxsLCJhZGRpdGlvbmFsX2h0dHBzX3BvcnRzIjpudWxsLCJwcm94eV9wb3J0IjowLCJwcm94eV9wYXNzd29yZCI6bnVsbCwiZmFzdGNnaV9zZXJ2aWNlcyI6IjMiLCJob3N0bmFtZSI6bnVsbCwiZW5hYmxlX2lwdjYiOmZhbHNlLCJhbGxvd19leHRlcm5hbF9zY3JpcHRzIjpmYWxzZSwibGV0c2VuY3J5cHQiOmZhbHNlLCJ1cHN0cmVhbV9zZXJ2ZXJfaWQiOm51bGwsImh0dHBfcHJveHlfcG9ydCI6ODAsImh0dHBfcHJveHlfcG9ydCI6NDQzLCJhZGRpdGlvbmFsX25naW54X2NvbmYiOm51bGx9', 'settings');
 																																																									 																														 INSERT INTO syncs (server_id, hash, name) VALUES (1, '${CONFIG}', 'config');
-																																																									 																														 INSERT INTO administrators (username, password, email, language, modern_dashboard, anim) VALUES ('admin', '2cd71063c6a79832cdfeb889f4c072e425067fe2', 'example@domain.com', 'en', 1, 1);
+																																																									 																														 INSERT INTO administrators (username, password, salt, email, language, modern_dashboard, anim) VALUES ('admin', '${ADMIN_PASS}', '${ADMIN_SALT}', 'example@domain.com', 'en', 1, 1);
 																																																									 																														 UPDATE settings SET admin_paths = '["\"${ADMIN_PATH}\""]', preview_pass = '${PREVIEW_PASS}', stalker_key = '${STALKER_KEY}', api_key = '${API_KEY}', favicon_url = '/${FAVICON}.ico', secret_key = '${SECRET_KEY}';
 																																																									 																														 GRANT ALL PRIVILEGES ON midnight_iptv.* TO 'midnightstreamer'@'localhost' IDENTIFIED BY '${MIDNIGHT_DB_PASS}';
 																																																									 																														 GRANT SELECT ON mysql.proc to 'midnightstreamer'@'localhost';
