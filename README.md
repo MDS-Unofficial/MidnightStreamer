@@ -102,7 +102,7 @@ To be 100% undetectable
 * Keep the web player disabled in general settings
 
 ## Extra-Security
-* All database communications between the LBs and the main server are encrypted by default. If you need database traffic to travel unencrypted, remove the CA file from the LBs:
+* All database communications between the LBs and Mariadb are encrypted by default. If you need database traffic to travel unencrypted, remove the CA file from the LBs:
 ```/home/midnightstreamer/iptv_midnight_streamer/ca```
 * To encrypt HTTP traffic between main and LBs enable the Secure LB Connections option in general settings
 
