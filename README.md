@@ -107,6 +107,8 @@ To be 100% undetectable
 * To encrypt HTTP traffic between main and LBs enable the Secure LB Connections option in general settings
 
 
+-- LBs store copies of both the Mariadb and Nginx server certificates - certificate pinning, which prevents encrypted deep packet inspection and HTTPS interception.
+
 To recover the access code or reset the admin password: ```/home/midnightstreamer/iptv_midnight_streamer/toolbox```
 
 To boost performance in case of 12k+ concurrent clients on a single LB increase the Total FastCGI Services in the server settings.
