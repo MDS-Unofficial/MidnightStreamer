@@ -104,7 +104,7 @@ To be 100% undetectable
 ## Extra-Security
 * All database communications between the LBs and the main server are encrypted by default. If you need database traffic to travel unencrypted, remove the CA file from the LBs:
 ```/home/midnightstreamer/iptv_midnight_streamer/ca```
-* To encrypt HTTP traffic between main and LBs enable the Secure LB Connections option in general settings.
+* To encrypt HTTP traffic between main and LBs enable the Secure LB Connections option in general settings
 
 
 To recover the access code or reset the admin password: ```/home/midnightstreamer/iptv_midnight_streamer/toolbox```
