@@ -105,7 +105,7 @@ To be 100% undetectable
 * Database communication between the LBs and Mariadb is encrypted by default. If you need database traffic to travel unencrypted, remove the CA file from the LBs:
 ```/home/midnightstreamer/iptv_midnight_streamer/ca```
 * To encrypt HTTP traffic between main and LBs enable the Secure LB Connections option in general settings
-* Alternatively remove the CA file from LBs, keep Secure LB Connections disabled and use a WireGuard VPN tunnel between main and LBs, however direct TLS/SSL connections are usually slightly faster
+* Alternatively remove the CA file from LBs, keep Secure LB Connections disabled and use a WireGuard VPN tunnel between main and LBs, however already established direct TLS/SSL connections are usually slightly faster
 
 
 — LBs store copies of both the Mariadb and Nginx server certificates - certificate pinning, which prevents encrypted deep packet inspection and HTTPS interception.
