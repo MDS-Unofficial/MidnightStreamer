@@ -14,6 +14,11 @@ OKCYAN='\033[96m'
 YELLOW='\033[93m'
 NC='\033[0m' # No Color
 
+if [ -d "/home/midnightstreamer/iptv_midnight_streamer/cms" ]; then
+  	echo "${PURPLE}Wrong machine. Exiting${NC}"
+  	exit 0
+fi
+
 pkill -9 nginx_iptv
 pkill -9 nginx_rtmp
 pkill -9 php-fpm
@@ -310,6 +315,10 @@ echo "kernel.shmall=134217728" >> /etc/sysctl.conf
 
 sysctl -p
 
+#echo "/home/midnightstreamer/iptv_midnight_streamer/lib" > /etc/ld.so.conf.d/midnightstreamer.conf
+
+#ldconfig
+
 echo "#!/bin/sh" > /etc/init.d/midnightstreamer_panel
 echo "### BEGIN INIT INFO" >> /etc/init.d/midnightstreamer_panel
 echo "# Provides:          Midnightstreamer" >> /etc/init.d/midnightstreamer_panel
@@ -453,8 +462,8 @@ service mysql stop
 																																																									 																														 INSERT INTO syncs (server_id, name) VALUES (1, 'blocked_ips');
 																																																									 																														 INSERT INTO syncs (server_id, hash, name) VALUES (1, 'eyJodHRwX3BvcnQiOjgwMDAsImh0dHBzX3BvcnQiOjgwMDEsInJ0bXBfcG9ydCI6ODAwMiwiYWRkaXRpb25hbF9odHRwX3BvcnRzIjpudWxsLCJhZGRpdGlvbmFsX2h0dHBzX3BvcnRzIjpudWxsLCJwcm94eV9wb3J0IjowLCJwcm94eV9wYXNzd29yZCI6bnVsbCwiZmFzdGNnaV9zZXJ2aWNlcyI6IjMiLCJob3N0bmFtZSI6bnVsbCwiZW5hYmxlX2lwdjYiOmZhbHNlLCJhbGxvd19leHRlcm5hbF9zY3JpcHRzIjpmYWxzZSwibGV0c2VuY3J5cHQiOmZhbHNlLCJ1cHN0cmVhbV9zZXJ2ZXJfaWQiOm51bGwsImh0dHBfcHJveHlfcG9ydCI6ODAsImh0dHBfcHJveHlfcG9ydCI6NDQzLCJhZGRpdGlvbmFsX25naW54X2NvbmYiOm51bGx9', 'settings');
 																																																									 																														 INSERT INTO syncs (server_id, hash, name) VALUES (1, '${CONFIG}', 'config');
-																																																									 																														 INSERT INTO administrators (username, password, salt, email, language, modern_dashboard, anim) VALUES ('admin', '${ADMIN_PASS}', '${ADMIN_SALT}', 'example@domain.com', 'en', 1, 1);
-																																																									 																														 UPDATE settings SET admin_paths = '["\"${ADMIN_PATH}\""]', preview_pass = '${PREVIEW_PASS}', stalker_key = '${STALKER_KEY}', api_key = '${API_KEY}', favicon_url = '/${FAVICON}.ico', secret_key = '${SECRET_KEY}';
+																																																									 																														 INSERT INTO administrators (username, password, salt, email, language, theme, modern_dashboard, anim) VALUES ('admin', '${ADMIN_PASS}', '${ADMIN_SALT}', 'example@domain.com', 'en', 1, 1, 1);
+																																																									 																														 UPDATE settings SET admin_paths = '["\"${ADMIN_PATH}\""]', preview_pass = '${PREVIEW_PASS}', stalker_key = '${STALKER_KEY}', api_key = '${API_KEY}', favicon_url = '/${FAVICON}.ico', secret_key = '${SECRET_KEY}', default_theme = 1;
 																																																									 																														 GRANT ALL PRIVILEGES ON midnight_iptv.* TO 'midnightstreamer'@'localhost' IDENTIFIED BY '${MIDNIGHT_DB_PASS}';
 																																																									 																														 GRANT SELECT ON mysql.proc to 'midnightstreamer'@'localhost';
 																																																									 																														 GRANT SUPER ON *.* TO 'midnightstreamer'@'localhost' IDENTIFIED BY '${MIDNIGHT_DB_PASS}';
