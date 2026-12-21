@@ -14,11 +14,6 @@ OKCYAN='\033[96m'
 YELLOW='\033[93m'
 NC='\033[0m' # No Color
 
-if [ -d "/home/midnightstreamer/iptv_midnight_streamer/cms" ]; then
-  	echo "${PURPLE}Wrong machine. Exiting${NC}"
-  	exit 0
-fi
-
 pkill -9 nginx_iptv
 pkill -9 nginx_rtmp
 pkill -9 php-fpm
@@ -314,10 +309,6 @@ echo "kernel.shmmax=134217728" >> /etc/sysctl.conf
 echo "kernel.shmall=134217728" >> /etc/sysctl.conf
 
 sysctl -p
-
-#echo "/home/midnightstreamer/iptv_midnight_streamer/lib" > /etc/ld.so.conf.d/midnightstreamer.conf
-
-#ldconfig
 
 echo "#!/bin/sh" > /etc/init.d/midnightstreamer_panel
 echo "### BEGIN INIT INFO" >> /etc/init.d/midnightstreamer_panel
